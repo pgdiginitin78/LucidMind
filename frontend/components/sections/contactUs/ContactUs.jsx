@@ -530,31 +530,6 @@ export default function ContactUs() {
                   />
                 </Field>
 
-                <motion.button
-                  type="submit"
-                  disabled={status === "loading"}
-                  whileHover={{ scale: status === "loading" ? 1 : 1.015 }}
-                  whileTap={{ scale: status === "loading" ? 1 : 0.985 }}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-xl py-3.5 body-text font-semibold text-white"
-                  style={{
-                    background: `linear-gradient(90deg, ${TEAL}, ${BLUE})`,
-                    opacity: status === "loading" ? 0.75 : 1,
-                    cursor: status === "loading" ? "not-allowed" : "pointer",
-                    fontFamily: "'Inter', sans-serif",
-                    border: "none",
-                  }}
-                >
-                  {status === "loading" ? (
-                    <>
-                      <Loader2 size={15} className="animate-spin" /> Sending…
-                    </>
-                  ) : (
-                    <>
-                      <Send size={14} strokeWidth={2} /> Send Message
-                    </>
-                  )}
-                </motion.button>
-
                 <div className="flex flex-col gap-3 border-t border-white/10 pt-4">
                   <p className="text-[11.5px] leading-relaxed text-white/55 sm:text-[12.5px]">
                     We collect your name, email address, mobile number and
@@ -600,6 +575,31 @@ export default function ContactUs() {
                     grievance redressal.
                   </p>
                 </div>
+
+                <motion.button
+                  type="submit"
+                  disabled={status === "loading"}
+                  whileHover={{ scale: status === "loading" ? 1 : 1.015 }}
+                  whileTap={{ scale: status === "loading" ? 1 : 0.985 }}
+                  className="flex w-full items-center justify-center gap-2.5 rounded-xl py-3.5 body-text font-semibold text-white"
+                  style={{
+                    background: `linear-gradient(90deg, ${TEAL}, ${BLUE})`,
+                    opacity: status === "loading" ? 0.75 : 1,
+                    cursor: status === "loading" ? "not-allowed" : "pointer",
+                    fontFamily: "'Inter', sans-serif",
+                    border: "none",
+                  }}
+                >
+                  {status === "loading" ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send size={14} strokeWidth={2} /> Send Message
+                    </>
+                  )}
+                </motion.button>
               </motion.form>
             </div>
           </motion.div>
