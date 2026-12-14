@@ -42,6 +42,11 @@ const contactSchema = yup.object({
     .trim()
     .min(20, "Message must be at least 20 characters")
     .required("Message is required"),
+  // Frontend-only consent fields (never sent to the backend)
+  consent: yup
+    .boolean()
+    .oneOf([true], "Please provide your consent to proceed"),
+  newsletter: yup.boolean().optional(),
 });
 
 function useInViewOnce() {
@@ -222,6 +227,8 @@ export default function ContactUs() {
       company: "",
       subject: "",
       message: "",
+      consent: false,
+      newsletter: false,
     },
   });
 
@@ -265,6 +272,8 @@ export default function ContactUs() {
           company: "",
           subject: "",
           message: "",
+          consent: false,
+          newsletter: false,
         });
         setModalConfig({
           isOpen: true,
@@ -546,10 +555,51 @@ export default function ContactUs() {
                   )}
                 </motion.button>
 
-                <p className="text-center text-[10px] text-white/22 sm:text-[10.5px]">
-                  We respect your privacy. Your information will never be
-                  shared.
-                </p>
+                <div className="flex flex-col gap-3 border-t border-white/10 pt-4">
+                  <p className="text-[11.5px] leading-relaxed text-white/55 sm:text-[12.5px]">
+                    We collect your name, email address, mobile number and
+                    message to respond to your enquiry and provide relevant
+                    information about the requested services.
+                  </p>
+
+                  <div className="flex flex-col gap-1">
+                    <label className="flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-relaxed text-white/70 sm:text-[12.5px]">
+                      <input
+                        type="checkbox"
+                        {...register("consent")}
+                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#00C4B4]"
+                      />
+                      <span>
+                        I consent to the processing of my personal data for the
+                        purpose of responding to my enquiry.{" "}
+                        <span className="text-red-400">*</span>
+                      </span>
+                    </label>
+                    {errors.consent && (
+                      <p className="pl-6.5 text-[11px] text-red-400">
+                        {errors.consent.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <label className="flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-relaxed text-white/70 sm:text-[12.5px]">
+                    <input
+                      type="checkbox"
+                      {...register("newsletter")}
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#00C4B4]"
+                    />
+                    <span>
+                      I agree to receive newsletters, promotional communications
+                      and company updates.
+                    </span>
+                  </label>
+
+                  <p className="text-[10.5px] leading-relaxed text-white/40 sm:text-[11.5px]">
+                    Refer to our Privacy Notice and Privacy Policy for details
+                    on data processing, withdrawal of consent, your rights and
+                    grievance redressal.
+                  </p>
+                </div>
               </motion.form>
             </div>
           </motion.div>

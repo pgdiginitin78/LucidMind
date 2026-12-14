@@ -4,7 +4,6 @@ import { PageTransitionProvider } from "@/components/transitions/PageTransitionC
 import ClientLayout from "@/components/providers/ClientLayout";
 import { initGA } from "@/lib/analytics";
 
-// Client Pages - Home is eagerly loaded for instant initial render
 import Home from "@/app/page";
 const AboutPage = lazy(() => import("@/app/about/page"));
 const AdvisoryPage = lazy(() => import("@/app/advisory/page"));
@@ -13,7 +12,6 @@ const HeroPage = lazy(() => import("@/app/hero/page"));
 const InsightsPage = lazy(() => import("@/app/insights/page"));
 const PodcastsPage = lazy(() => import("@/app/podcasts/page"));
 
-// Admin Pages & Layout - Lazy loaded to eliminate heavy admin libraries from public bundle
 const AdminLayout = lazy(() => import("@/app/admin/layout"));
 const AdminDashboard = lazy(() => import("@/app/admin/page"));
 const AdminBlogsPage = lazy(() => import("@/app/admin/blogs/page"));
@@ -31,7 +29,6 @@ export default function App() {
       <ClientLayout>
         <Suspense fallback={<div className="min-h-screen bg-[#040914]" />}>
           <Routes>
-          {/* Public Website Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/advisory" element={<AdvisoryPage />} />
@@ -40,11 +37,9 @@ export default function App() {
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/podcasts" element={<PodcastsPage />} />
 
-          {/* Admin Login */}
           <Route path="/login" element={<AdminLoginRoute />} />
           <Route path="/admin/login" element={<AdminLoginRoute />} />
 
-          {/* Admin Protected Routes */}
           <Route
             path="/admin"
             element={
@@ -78,7 +73,6 @@ export default function App() {
             }
           />
 
-          {/* Fallback route */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
